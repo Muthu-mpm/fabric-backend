@@ -87,11 +87,11 @@ var notFound= app.use(function (req, res, next) {
 //   });
 // });
 /** This is a function for setting listenning port. */
-app.set("port", process.env.PORT || 3001);
+app.set("port", process.env.PORT || 8080);
 /**
  * The Port Address
  * @type {String}
  */
-var server = app.listen(app.get("port"), function () {
-  debug("Express server listening on port " + server.address().port);
+var server = app.listen(app.get("port"), "0.0.0.0", function () {
+  console.log("Express server listening on port " + server.address().port);
 });

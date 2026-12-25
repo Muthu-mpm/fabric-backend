@@ -9,16 +9,11 @@ const passportLocalMongoose = require("passport-local-mongoose");
 const passport = require("passport");
 const session = require("express-session");
 var LocalStrategy = require("passport-local").Strategy;
-const mongoURI = process.env.MONGO_URI;
-if (!mongoURI) {
-  console.error("MongoDB connection error: MONGO_URI is not set");
-  process.exit(1);
-}
+const mongoURI = require("./mongoURI");
 mongoose.connect(mongoURI, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
-  // Optional: fail faster for quick debugging (ms)
-  serverSelectionTimeoutMS: 5000,
+  serverSelectionTimeoutMS: 15000,
 })
   .then(() => console.log('MongoDB connected'))
   .catch(err => {

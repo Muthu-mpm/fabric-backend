@@ -27,7 +27,7 @@ const execFile = require('child_process').execFile;
 const { json } = require("body-parser");
 require("dotenv").config();
 
-const mongoURI = process.env.MONGO_URI;
+const mongoURI = require("./mongoURI");
 
 // connection
 const conn = mongoose.createConnection(mongoURI, {
