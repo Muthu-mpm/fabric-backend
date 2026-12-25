@@ -21,6 +21,7 @@ const cookieParser = require("cookie-parser");
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 app.use(logger("dev"));
+app.use(cors());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 // app.use(cookieParser());
@@ -32,8 +33,6 @@ app.use(express.static(path.join(__dirname, "public/client")));
 * @returns {string}
 */
 // var corsAcitvate= app.use("*", cors());
-
-app.use(cors())
 app.use(passport.initialize());
 app.use(passport.session());
 app.use(bodyParser.json({ limit: '50mb' }));
@@ -66,6 +65,9 @@ var notFound= app.use(function (req, res, next) {
     //   message: err.message,
     //   error: err,
     // });
+    if (req.path.startsWith("/products") || req.path === "/login" || req.path === "/register") {
+      return res.status(err.status || 500).json({ sucess: false, msg: err.message });
+    }
  res.sendFile("./index.html", {
     root: path.resolve(__dirname, "public/client/"),
   });

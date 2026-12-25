@@ -95,23 +95,28 @@ router.post("/addproduct", passport.authenticate("jwt", { session: false }), asy
     }
 
     console.log(req.body);
-    let filesImages = req.files.map(item => ({ filename: item.filename, originalname: item.originalname }));//.map(o => {_id: o.id});
-    // console.log(filesImages);
-    var newproduct = new oynadb.Product({
-      qr: req.body.qr,
-      name: req.body.name,
-      price: req.body.price,
-      quantity: req.body.quantity,
-      type: 'saree',
-      show: true,
-      store: req.user.store,
-      images: filesImages,
-      origin: req.body.origin,
-      category: req.body.category
-    })
-    newproduct.save();
-    const dataq = await oynadb.Product.findOne({ _id: newproduct._id });
-    res.status(200).json({ data: dataq });
+    let filesImages = (req.files || []).map(item => ({ filename: item.filename, originalname: item.originalname }));
+    const category = req.body.category && String(req.body.category).trim() !== "" ? req.body.category : undefined;
+    try {
+      var newproduct = new oynadb.Product({
+        qr: req.body.qr,
+        name: req.body.name,
+        price: req.body.price,
+        quantity: req.body.quantity,
+        type: 'saree',
+        show: true,
+        store: req.user.store,
+        images: filesImages,
+        origin: req.body.origin,
+        category: category
+      })
+      await newproduct.save();
+      const dataq = await oynadb.Product.findOne({ _id: newproduct._id });
+      res.status(200).json({ data: dataq });
+    } catch (saveErr) {
+      console.error(saveErr);
+      res.status(400).json({ Sucess: false, err: saveErr.message });
+    }
 
   });
   //
