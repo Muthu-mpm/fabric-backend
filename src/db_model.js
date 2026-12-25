@@ -3,12 +3,18 @@
  */
 
 "use strict";
+require("dotenv").config();
 const mongoose = require("mongoose");
 const passportLocalMongoose = require("passport-local-mongoose");
 const passport = require("passport");
 const session = require("express-session");
 var LocalStrategy = require("passport-local").Strategy;
-mongoose.connect("mongodb+srv://muthumpm:qlIwOUmyOG7a5ABX@mongodb.5sy58yd.mongodb.net/?appName=mongodb", {
+const mongoURI = process.env.MONGO_URI;
+if (!mongoURI) {
+  console.error("MongoDB connection error: MONGO_URI is not set");
+  process.exit(1);
+}
+mongoose.connect(mongoURI, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
   // Optional: fail faster for quick debugging (ms)

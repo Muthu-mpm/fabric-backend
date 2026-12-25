@@ -8,7 +8,8 @@ var multer = require("multer");
 const GridFsStorage = require("multer-gridfs-storage");
 const crypto = require("crypto");
 const path = require("path");
-const mongoURI = "mongodb+srv://muthumpm:qlIwOUmyOG7a5ABX@mongodb.5sy58yd.mongodb.net/?appName=mongodb";
+require("dotenv").config();
+const mongoURI = process.env.MONGO_URI;
 const mongoose = require("mongoose");
 // const {gfs2} =require("../index")
 const DefaultTypes = {
